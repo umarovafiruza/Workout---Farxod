@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0D10">
+<title>FitPulse 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0D0D10;--out:#050507;--card:#17171C;--line:#26262E;--ac:#FF5722;--mu:#EF4444;--tx:#F5F5F7;--t2:#8E8E93;--tr:140ms}
+html,body{height:100%;overflow:hidden}
+body{background:var(--out);color:var(--tx);font:15px/1.4 -apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh}
+button,input{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;text-align:center;margin:12px 0}
+small,.t2{color:var(--t2);font-size:13px}
+
+.stage{transform:scale(var(--s,1));transform-origin:center center;flex:none}
+.device{position:relative;padding:12px;border-radius:64px;background:#0A0A0C;border:2px solid #3B3B44;box-shadow:inset 0 0 0 2px #17171B}
+.device i{position:absolute;width:4px;background:#2A2A31;border-radius:2px}
+.b1{left:-6px;top:120px;height:30px}.b2{left:-6px;top:180px;height:56px}.b3{left:-6px;top:250px;height:56px}.b4{right:-6px;top:200px;height:90px}
+.phone{position:relative;width:390px;height:812px;background:var(--bg);border-radius:52px;overflow:hidden;display:flex;flex-direction:column}
+.status{position:relative;flex:none;height:47px;display:flex;align-items:center;justify-content:space-between;padding:8px 30px 0 38px;font-size:15px;font-weight:600;z-index:10;background:var(--bg)}
+.island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;background:#000;border-radius:20px}
+.island::after{content:"";position:absolute;right:12px;top:11px;width:13px;height:13px;border-radius:50%;background:#14141C}
+.sys{display:flex;gap:6px;align-items:center}
+.home{position:relative;flex:none;height:24px;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:10}
+.home b{width:134px;height:5px;border-radius:3px;background:#F5F5F7;opacity:.9}
+#screens{flex:1;min-height:0;position:relative}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:20px 16px 24px;display:none;scrollbar-width:none}
+.screen.on{display:block}
+#s-today{padding-bottom:0}
+
+.week{display:flex;justify-content:space-between;margin-bottom:20px}
+.day{width:40px;text-align:center;font-size:12px;color:var(--t2)}
+.day i{display:flex;width:36px;height:36px;margin:6px auto 0;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;font-style:normal;font-size:14px;color:var(--tx)}
+.day.done i{border-color:var(--ac);color:var(--ac);background:var(--card)}
+.day.today i{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.lbl{font-size:13px;color:var(--t2);margin:0 0 8px}
+
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;color:var(--t2);transition:border-color var(--tr),color var(--tr)}
+.seg button.on{border-color:var(--ac);color:var(--tx)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px;scrollbar-width:none}
+.chips button{flex:none;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--t2);font-size:13px;transition:background var(--tr),color var(--tr)}
+.chips button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+
+.circ{margin:18px 0 8px;font-weight:600;font-size:14px}
+.circ span{font-weight:400;color:var(--t2)}
+.card{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;cursor:pointer;transition:border-color var(--tr)}
+.card:hover{border-color:#3a3a45}
+.card b{display:block;font-weight:600}
+.card small{display:block;margin-top:2px}
+.card em{font-style:normal;color:var(--ac);font-size:12px}
+.ico{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--t2);flex:none;transition:color var(--tr)}
+.ico:hover{color:var(--tx)}
+.btn{width:100%;padding:16px;border-radius:12px;background:var(--ac);color:#fff;font-weight:700;letter-spacing:.04em;transition:opacity var(--tr)}
+.btn:active{opacity:.85}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--tx);font-weight:600;letter-spacing:0}
+.cta{position:sticky;bottom:0;padding:12px 0 16px;background:var(--bg)}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+
+.search{width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;cursor:text}
+.search::placeholder{color:var(--t2)}
+
+.tabbar{display:flex;border-top:1px solid var(--line);background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--t2);transition:color var(--tr)}
+.tabbar button.on{color:var(--ac)}
+
+.sheet{position:absolute;inset:47px 0 24px 0;background:var(--bg);display:flex;flex-direction:column;padding:16px;overflow-y:auto;z-index:5;animation:up var(--tr) ease-out}
+.sheet[hidden]{display:none}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.mh,.wh{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.wh{justify-content:flex-start}
+.mh b{font-size:20px}
+.anim{background:var(--card);border:1px solid var(--line);border-radius:14px;aspect-ratio:10/7}
+.anim svg{width:100%;height:100%;display:block}
+.tabs2{display:flex;gap:4px;margin:14px 0;border-bottom:1px solid var(--line)}
+.tabs2 button{flex:1;padding:10px;color:var(--t2);border-bottom:2px solid transparent;transition:color var(--tr)}
+.tabs2 button.on{color:var(--tx);border-color:var(--ac)}
+.mus{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:14px}
+.mus i{width:10px;height:10px;border-radius:3px;background:var(--mu);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.how{list-style:none}
+.how li{padding:14px 0;border-bottom:1px solid var(--line)}
+.how b{display:block;margin-bottom:2px}
+.how span{color:var(--t2)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:8px}
+.stat b{display:block;font-size:24px;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.grid .stat{margin:0}
+.grid .stat:first-child{grid-column:1/3}
+.grid .stat:first-child b{color:var(--ac);font-size:32px}
+
+.ring{position:relative;width:120px;height:120px;margin:10px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+.coach{text-align:center;color:var(--t2);min-height:42px}
+.reps{text-align:center;font-weight:600}
+.fin{margin:auto 0;text-align:center}
+.fin svg{color:var(--ac);margin-bottom:8px}
+
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set b{display:block;font-weight:600}
+.tg{flex:none;width:48px;height:28px;border-radius:8px;background:var(--line);position:relative;transition:background var(--tr)}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:6px;background:#fff;transition:transform var(--tr)}
+.tg.on{background:var(--ac)}
+.tg.on::after{transform:translateX(20px)}
+.tg:disabled{opacity:.5;cursor:default}
+.empty{color:var(--t2);padding:12px 0}
+
+#toast{position:absolute;left:16px;right:16px;bottom:112px;background:var(--tx);color:#000;padding:12px;border-radius:10px;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity var(--tr);z-index:9}
+#toast.on{opacity:1}
+
+@media(max-width:440px){
+  body{display:block;min-height:100dvh}
+  .stage{transform:none}
+  .device{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  .device i,.status,.island,.home{display:none}
+  .phone{width:100%;height:100dvh;border-radius:0}
+  .sheet{inset:0}
+  #toast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="stage"><div class="device"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>
+<div class="phone">
+<div class="status"><span id="clock">9:41</span><div class="island"></div><span class="sys"><svg width="18" height="12" viewBox="0 0 18 12" fill="#F5F5F7"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#F5F5F7" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 14 0M4 7a6.5 6.5 0 0 1 9 0"/><circle cx="8.5" cy="10" r="1" fill="#F5F5F7"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#F5F5F7" opacity=".5"/><rect x="2" y="2" width="19" height="9" rx="2" fill="#F5F5F7"/><rect x="24" y="4.5" width="2" height="4" rx="1" fill="#F5F5F7" opacity=".5"/></svg></span></div>
+  <main id="screens">
+    <section class="screen on" id="s-today">
+      <div id="week" class="week"></div>
+      <div class="lbl">Qiyinlik darajasi</div>
+      <div id="levels" class="seg"></div>
+      <div id="chips" class="chips"></div>
+      <div id="plan"></div>
+      <div class="cta"><button id="start" class="btn">MASHQNI BOSHLASH</button></div>
+    </section>
+    <section class="screen" id="s-explore">
+      <h1>Katalog</h1>
+      <input id="q" class="search" type="search" placeholder="Mashq qidirish" autocomplete="off">
+      <div id="list"></div>
+    </section>
+    <section class="screen" id="s-progress">
+      <h1>Natija</h1>
+      <div id="stats"></div>
+    </section>
+    <section class="screen" id="s-settings">
+      <h1>Jihozlar</h1>
+      <div id="set"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabs">
+    <button class="on" data-t="today"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Reja</button>
+    <button data-t="explore"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Katalog</button>
+    <button data-t="progress"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-8M12 20V5M19 20v-11"/></svg>Natija</button>
+    <button data-t="settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg>Jihozlar</button>
+  </nav>
+  <div class="home"><b></b></div>
+
+  <div class="sheet" id="modal" hidden></div>
+  <div class="sheet" id="work" hidden></div>
+  <div id="toast" role="status"></div>
+</div></div></div>
+<script>
+// Qiyinlik darajalari: takrorlash oralig'i va mashq vaqti (soniya)
+const LEVELS = [
+  { name: "Boshlang'ich", lo: 10, hi: 12, t: 25 },
+  { name: "O'rta", lo: 15, hi: 18, t: 40 },
+  { name: "Kuchli", lo: 22, hi: 25, t: 55 }
+];
+
+// Jihoz: body = tana vazni, db = gantel, bar = turnik
+const EQUIP = { body: "Tana vazni", db: "Gantel", bar: "Turnik" };
+
+/*
+  Skelet nuqtalari (x,y) tartibi: H bosh, N bo'yin/yelka, E tirsak, W bilak,
+  P son, K tizza, A to'piq (14 ta son). Lunge uchun orqa oyoq k, a (18 ta son).
+  A = boshlang'ich poza, B = yakuniy poza.
+  m = yonib turadigan mushak segmentlari (nuqta harflari).
+  p = qo'shimcha: db (gantel), bar (turnik), bench (stul).
+  t = true bo'lsa mashq vaqt bilan bajariladi (takrorlash yo'q).
+  rv = takrorlash oralig'idagi o'rin (0..1).
+*/
+const EXERCISES = [
+  { id: "pushup", n: "Otjimaniya", g: "Ko'krak", eq: "body", m: ["NP:0.05:0.5:18", "NE:0:0.9:9"], rv: 0.3,
+    A: [146,76, 130,82, 130,97, 130,112, 95,92, 60,102, 30,112],
+    B: [147,98, 131,102, 113,106, 131,112, 95,106, 60,110, 30,112],
+    how: ["Qo'llar yelkadan biroz keng, tana boshdan tovongacha tekis chiziq.", "Pastga tushganda nafas oling, yuqoriga itarilganda chiqaring.", "Belni egib yuborish yoki dumbani ko'tarish."] },
+  { id: "dbpress", n: "Gantel bilan yotib siqish", g: "Ko'krak", eq: "db", m: ["NP:0.05:0.5:18", "NE:0:0.9:9"], p: "db", rv: 0.6,
+    A: [48,108, 60,108, 60,89, 60,70, 100,108, 122,82, 136,112],
+    B: [48,108, 60,108, 76,102, 64,88, 100,108, 122,82, 136,112],
+    how: ["Orqangiz bilan yoting, gantellar ko'krak ustida, tizzalar bukilgan.", "Gantelni tushirganda nafas oling, yuqoriga siqqanda chiqaring.", "Tirsaklarni juda yon tomonga ochib yuborish."] },
+  { id: "squat", n: "Prisedaniya", g: "Oyoq", eq: "body", m: ["PK:0.05:0.95:13"], rv: 0.5,
+    A: [100,22, 100,32, 112,48, 126,46, 100,66, 100,92, 100,118],
+    B: [112,58, 106,68, 118,80, 132,76, 84,98, 122,98, 100,118],
+    how: ["Oyoqlar yelka kengligida, qo'llar oldinga cho'zilgan.", "Cho'kkalaganda nafas oling, turganda chiqaring, tovon polda.", "Tizzalarni ichkariga burib yuborish."] },
+  { id: "lunge", n: "Vypad (hujum qadami)", g: "Oyoq", eq: "body", m: ["PK:0.05:0.95:13"], rv: 0.1,
+    A: [100,22, 100,32, 100,52, 100,72, 100,66, 100,92, 100,118, 100,92, 100,118],
+    B: [104,48, 104,58, 104,78, 104,96, 104,86, 130,90, 130,118, 86,110, 66,116],
+    how: ["To'g'ri turing, bir oyoq bilan katta qadam tashlang.", "Pastga tushganda nafas oling, ko'tarilganda chiqaring.", "Old tizza oyoq barmoqlaridan oldinga o'tib ketishi."] },
+  { id: "plank", n: "Planka", g: "Press", eq: "body", m: ["NP:0.35:1:16"], t: true, rv: 0,
+    A: [146,92, 130,98, 130,112, 150,112, 95,100, 60,106, 30,112],
+    B: [146,90, 130,96, 130,112, 150,112, 95,96, 60,104, 30,112],
+    how: ["Tirsaklar yelka ostida, tana tekis chiziqda.", "Qorinni tortib, tekis va chuqur nafas oling.", "Belni pastga osiltirib yuborish."] },
+  { id: "crunch", n: "Qorin buklash", g: "Press", eq: "body", m: ["NP:0.35:1:16"], rv: 0.8,
+    A: [48,106, 60,108, 54,98, 47,104, 100,108, 124,82, 146,110],
+    B: [70,84, 76,92, 80,86, 72,82, 100,108, 124,82, 146,110],
+    how: ["Orqangiz bilan yoting, tizzalar bukilgan, qo'llar bosh orqasida.", "Ko'tarilganda nafasni chiqaring, tushganda oling.", "Bo'yinni qo'l bilan tortish."] },
+  { id: "legraise", n: "Oyoq ko'tarish", g: "Press", eq: "body", m: ["NP:0.5:1:14", "PK:0:0.9:11"], rv: 0.4,
+    A: [28,108, 40,108, 58,110, 74,110, 80,108, 115,108, 150,108],
+    B: [28,108, 40,108, 58,110, 74,110, 80,108, 82,72, 84,38],
+    how: ["Orqangiz bilan yoting, qo'llar tana yonida, oyoqlar tekis.", "Ko'targanda nafasni chiqaring, sekin tushirganda oling.", "Belni poldan uzib yuborish."] },
+  { id: "pullup", n: "Turnikda tortilish", g: "Orqa", eq: "bar", m: ["NP:0:0.75:18", "NE:0:0.9:8"], p: "bar", rv: 0.2,
+    A: [100,34, 100,44, 97,29, 96,14, 100,80, 100,98, 100,116],
+    B: [104,8, 100,24, 106,30, 96,14, 100,60, 100,78, 100,96],
+    how: ["Turnikni yelkadan keng ushlang, tanani bo'sh osiltiring.", "Tortilganda nafas chiqaring, pastga tushganda oling.", "Tebranib, inertsiya bilan tortilish."] },
+  { id: "row", n: "Gantel bilan eshkak", g: "Orqa", eq: "db", m: ["NP:0:0.75:18", "NE:0:0.9:8"], p: "db", rv: 0.7,
+    A: [148,46, 136,52, 136,72, 136,92, 92,70, 86,94, 80,118],
+    B: [148,46, 136,52, 118,64, 136,78, 92,70, 86,94, 80,118],
+    how: ["Oldinga engashing, orqa tekis, gantel pastda.", "Tortganda nafas chiqaring, tushirganda oling.", "Orqani yumaloq qilib egish."] },
+  { id: "superman", n: "Supermen", g: "Orqa", eq: "body", m: ["NP:0.4:1:16"], rv: 0.9,
+    A: [142,112, 126,112, 150,112, 172,112, 90,112, 60,112, 30,112],
+    B: [142,98, 126,106, 150,96, 172,86, 90,110, 60,102, 30,92],
+    how: ["Qorin bilan yoting, qo'llar oldinga cho'zilgan.", "Ko'targanda nafas chiqaring, 1 soniya ushlang.", "Bo'yinni haddan tashqari orqaga tashlash."] },
+  { id: "curl", n: "Gantel bilan biceps", g: "Qo'l", eq: "db", m: ["NE:0.1:0.95:8"], p: "db", rv: 0.5,
+    A: [100,22, 100,32, 102,56, 102,80, 100,66, 100,92, 100,118],
+    B: [100,22, 100,32, 102,56, 116,36, 100,66, 100,92, 100,118],
+    how: ["To'g'ri turing, tirsaklar tana yonida, gantel pastda.", "Ko'targanda nafas chiqaring, tushirganda oling.", "Tirsakni oldinga surish yoki tanani tebratish."] },
+  { id: "dips", n: "Stulda triceps", g: "Qo'l", eq: "body", m: ["NE:0.1:0.95:9"], p: "bench", rv: 0.6,
+    A: [98,30, 95,42, 95,60, 95,78, 118,80, 146,92, 150,118],
+    B: [100,46, 95,58, 82,68, 95,78, 118,96, 146,100, 150,118],
+    how: ["Qo'llar stul chetida, dumba stuldan tashqarida.", "Tushganda nafas oling, ko'tarilganda chiqaring.", "Tirsaklarni yon tomonga ochish."] },
+  { id: "ohp", n: "Gantel bilan yelka siqish", g: "Yelka", eq: "db", m: ["NE:0:0.85:10"], p: "db", rv: 0.4,
+    A: [100,22, 100,32, 112,48, 108,32, 100,66, 100,92, 100,118],
+    B: [100,22, 100,32, 106,22, 104,6, 100,66, 100,92, 100,118],
+    how: ["Gantellar yelka balandligida, qorin tarang.", "Siqqanda nafas chiqaring, tushirganda oling.", "Belni orqaga egib yuborish."] },
+  { id: "pike", n: "Pike otjimaniya", g: "Yelka", eq: "body", m: ["NE:0:0.9:10"], rv: 0.2,
+    A: [138,102, 135,92, 141,103, 147,114, 100,50, 80,82, 60,114],
+    B: [132,110, 125,100, 140,104, 147,114, 100,52, 80,84, 60,114],
+    how: ["Dumbani baland ko'taring, tana teskari V shaklida.", "Tushganda nafas oling, itarilganda chiqaring.", "Tizzalarni bukib yuborish."] }
+];
+
+// Murabbiy matnlari
+const TONE = {
+  soft: {
+    go: ["Yaxshi boshladingiz. Nafasingizni rostlang.", "Sekin va toza harakat qiling.", "Texnikaga e'tibor bering."],
+    mid: ["Ajoyib, yarmidan oshdingiz!", "Juda yaxshi, davom eting.", "Zo'r ketyapsiz."],
+    rest: ["Nafas oling, yaxshi ishladingiz.", "Bir oz dam oling, suv iching."]
+  },
+  hard: {
+    go: ["Bahona yo'q. Boshladik!", "To'liq amplituda. Yalqovlik qilmang.", "Hozir hamma kuchni bering."],
+    mid: ["Hali yarmi! To'xtamang.", "Charchoq normal. Davom eting!", "Tishingizni qisib bajaring."],
+    rest: ["Dam olish qisqa. Keyingisiga tayyorlaning.", "Hali ish ko'p, cho'zmang."]
+  }
+};
+
+</script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const KEY = "fitpulse2026";
+const GROUPS = ["Hammasi", "Ko'krak", "Press", "Oyoq", "Orqa", "Qo'l", "Yelka"];
+const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"];
+const MON = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SV = (p, w = 20) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC = {
+  swap: SV('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),
+  x: SV('<path d="M6 6l12 12M18 6L6 18"/>'),
+  ok: SV('<path d="M5 12l5 5 9-10"/>', 16),
+  big: SV('<path d="M5 12l5 5 9-10"/>', 56)
+};
+
+/* ---------- Holat va xotira ---------- */
+let S = load();
+function load() {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  return Object.assign({ level: 0, group: "Hammasi", db: true, bar: true, tone: "soft", plan: null, planKey: "", hist: {}, sessions: [], days: [] }, d);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const ex = id => EXERCISES.find(e => e.id === id);
+const avail = e => e.eq === "body" || (e.eq === "db" && S.db) || (e.eq === "bar" && S.bar);
+const ymd = d => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+const pad = n => String(n).padStart(2, "0");
+const mmss = s => pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+const fd = ts => { const d = new Date(ts); return d.getDate() + "-" + MON[d.getMonth()] + ", " + pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+let tt;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 1900); }
+
+function streak() {
+  let n = 0, d = new Date();
+  if (!S.days.includes(ymd(d))) d.setDate(d.getDate() - 1);
+  while (S.days.includes(ymd(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ---------- Reja tuzish ---------- */
+function buildPlan() {
+  const pool = EXERCISES.filter(e => avail(e) && (S.group === "Hammasi" || e.g === S.group));
+  if (S.group !== "Hammasi") return pool.slice(0, 8).map(e => e.id);
+  const by = {};
+  pool.forEach(e => (by[e.g] = by[e.g] || []).push(e));
+  const gs = GROUPS.slice(1).filter(g => by[g]), out = [];
+  for (let r = 0; r < 3 && out.length < 8; r++) {
+    const order = r ? gs.slice().sort((a, b) => by[b].length - by[a].length) : gs;
+    order.forEach(g => { if (out.length < 8 && by[g][r]) out.push(by[g][r].id); });
+  }
+  return out;
+}
+function ensurePlan() {
+  const key = S.group + S.db + S.bar;
+  if (!S.plan || S.planKey !== key) { S.plan = buildPlan(); S.planKey = key; save(); }
+}
+const reps = e => e.t ? null : Math.round(LEVELS[S.level].lo + e.rv * (LEVELS[S.level].hi - LEVELS[S.level].lo));
+const meta = e => (e.t ? "" : reps(e) + " takror • ") + LEVELS[S.level].t + " s";
+
+/* ---------- Animatsiya dvigateli (SVG) ---------- */
+let anims = [];
+const stopAnims = () => { anims.forEach(f => f()); anims = []; };
+function mount(box, e) {
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 200 140");
+  const mk = (t, a, p) => { const x = document.createElementNS(NS, t); for (const k in a) x.setAttribute(k, a[k]); (p || svg).appendChild(x); return x; };
+  const C = { skin: "#D4D4DA", skinB: "#A3A3AC", shirt: "#4B4B57", shirtB: "#34343E", pants: "#2E2E38", pantsB: "#22222A", hair: "#18181C", shoe: "#F2F2F5", shoeB: "#BBBBC3" };
+  mk("ellipse", { cx: 100, cy: 121, rx: 84, ry: 4, fill: "#0A0A0D" });
+  mk("line", { x1: 10, y1: 120, x2: 190, y2: 120, stroke: "#26262E", "stroke-width": 2 });
+  if (e.p === "bar") mk("line", { x1: 70, y1: 14, x2: 130, y2: 14, stroke: "#8E8E93", "stroke-width": 3, "stroke-linecap": "round" });
+  if (e.p === "bench") { mk("rect", { x: 56, y: 78, width: 44, height: 6, rx: 1, fill: "#3A3A44" }); mk("rect", { x: 62, y: 84, width: 4, height: 36, fill: "#3A3A44" }); }
+  const bl = e.A.length === 18 ? [0, 0] : [-5, -1], ba = [-4, -1], parts = [];
+  const P = (a, b, f0, f1, c, w, off) => parts.push({ a, b, f0, f1, off: off || [0, 0], el: mk("line", { stroke: c, "stroke-width": w, "stroke-linecap": "round" }) });
+  // orqadagi qo'l va oyoq (quyuqroq)
+  P("N", "E", 0, 1, C.skinB, 10, ba); P("N", "E", 0, .55, C.shirtB, 12.5, ba); P("E", "W", 0, 1, C.skinB, 8.5, ba);
+  P("P", "k", .45, 1, C.skinB, 15, bl); P("P", "k", 0, .62, C.pantsB, 18, bl); P("k", "a", 0, 1, C.skinB, 11, bl); P("a", "t", 0, 1, C.shoeB, 7, bl);
+  // tana (futbolka) va bo'yin
+  P("N", "P", 0, 1, C.shirt, 27); P("N", "H", 0, 1, C.skin, 8);
+  // old oyoq (shorti, soni, boldiri, krossovka)
+  P("P", "K", .45, 1, C.skin, 16); P("P", "K", 0, .62, C.pants, 19); P("K", "A", 0, 1, C.skin, 11.5); P("A", "T", 0, 1, C.shoe, 7.5);
+  // old qo'l (yengi, yelkasi, bilagi)
+  P("N", "E", 0, 1, C.skin, 10.5); P("N", "E", 0, .55, C.shirt, 13); P("E", "W", 0, 1, C.skin, 9);
+  const hand = mk("circle", { r: 4.6, fill: C.skin });
+  // faol mushak (qizil)
+  const mus = e.m.map(s => { const [ab, f0, f1, w] = s.split(":"); return { a: ab[0], b: ab[1], f0: +f0, f1: +f1, el: mk("line", { stroke: "#EF4444", "stroke-width": +w, "stroke-linecap": "round" }) }; });
+  // bosh: teri, quloq, soch, ko'z
+  const hg = mk("g", {});
+  mk("circle", { r: 9, fill: C.skin }, hg); mk("circle", { cx: -2, cy: 2, r: 2.2, fill: C.skinB }, hg);
+  mk("path", { d: "M-9 1A9 9 0 0 1 8 -4Q2 -5 -2 -2Q-6 0 -9 1Z", fill: C.hair }, hg);
+  mk("circle", { cx: 4, cy: .5, r: 1.3, fill: C.hair }, hg);
+  const dg = e.p === "db" ? mk("g", {}) : null;
+  if (dg) { mk("rect", { x: -9, y: -1.5, width: 18, height: 3, fill: "#9A9AA4" }, dg); mk("rect", { x: -9, y: -5, width: 4, height: 10, rx: 1, fill: "#5C5C66" }, dg); mk("rect", { x: 5, y: -5, width: 4, height: 10, rx: 1, fill: "#5C5C66" }, dg); }
+  const names = "HNEWPKAka";
+  const pts = t => {
+    const o = {};
+    names.split("").forEach((c, i) => {
+      const j = (e.A.length < 18 && i > 6) ? i - 2 : i;
+      o[c] = [e.A[2 * j] + (e.B[2 * j] - e.A[2 * j]) * t, e.A[2 * j + 1] + (e.B[2 * j + 1] - e.A[2 * j + 1]) * t];
+    });
+    o.T = [o.A[0] + 9, o.A[1] + 1]; o.t = [o.a[0] + 9, o.a[1] + 1];
+    return o;
+  };
+  const lp = (A, B, f, o) => [A[0] + (B[0] - A[0]) * f + (o ? o[0] : 0), A[1] + (B[1] - A[1]) * f + (o ? o[1] : 0)];
+  const set = (l, a, b) => { l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]); l.setAttribute("x2", b[0]); l.setAttribute("y2", b[1]); };
+  const draw = t => {
+    const q = pts(t);
+    parts.forEach(p => set(p.el, lp(q[p.a], q[p.b], p.f0, p.off), lp(q[p.a], q[p.b], p.f1, p.off)));
+    mus.forEach(m => { set(m.el, lp(q[m.a], q[m.b], m.f0), lp(q[m.a], q[m.b], m.f1)); m.el.setAttribute("opacity", reduce ? 0.9 : (0.3 + 0.65 * t).toFixed(2)); });
+    hand.setAttribute("cx", q.W[0]); hand.setAttribute("cy", q.W[1]);
+    const ang = Math.atan2(q.H[0] - q.N[0], -(q.H[1] - q.N[1])) * 180 / Math.PI;
+    hg.setAttribute("transform", `translate(${q.H[0].toFixed(1)} ${q.H[1].toFixed(1)}) rotate(${ang.toFixed(1)})`);
+    if (dg) dg.setAttribute("transform", `translate(${q.W[0].toFixed(1)} ${q.W[1].toFixed(1)})`);
+  };
+  box.innerHTML = ""; box.appendChild(svg);
+  let dead = false, raf;
+  if (reduce) draw(0.5);
+  else {
+    const st = performance.now(), per = e.t ? 3200 : 2600;
+    const f = n => {
+      if (dead) return;
+      const p = ((n - st) / per) % 1, tri = p < .5 ? p * 2 : 2 - 2 * p;
+      let t = Math.min(1, Math.max(0, (tri - .12) / .76)); t = t * t * (3 - 2 * t);
+      draw(t); raf = requestAnimationFrame(f);
+    };
+    raf = requestAnimationFrame(f);
+  }
+  const stop = () => { dead = true; cancelAnimationFrame(raf); };
+  anims.push(stop);
+  return stop;
+}
+
+/* ---------- Ekranlar ---------- */
+function renderWeek() {
+  const now = new Date(), mon = new Date(now);
+  mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  $("#week").innerHTML = DAYS.map((n, i) => {
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    const done = S.days.includes(ymd(d)), today = ymd(d) === ymd(now);
+    return `<div class="day ${done ? "done" : ""} ${today ? "today" : ""}">${n}<i>${done ? IC.ok : d.getDate()}</i></div>`;
+  }).join("");
+}
+function renderLevels() {
+  $("#levels").innerHTML = LEVELS.map((l, i) => `<button data-l="${i}" class="${i === S.level ? "on" : ""}">${l.name}</button>`).join("");
+  $("#chips").innerHTML = GROUPS.map(g => `<button data-g="${g}" class="${g === S.group ? "on" : ""}">${g}</button>`).join("");
+}
+function renderPlan() {
+  ensurePlan();
+  let h = "";
+  for (let i = 0; i < S.plan.length; i += 4) {
+    h += `<div class="circ">${i / 4 + 1}-Aylana <span>(2 marta)</span></div>`;
+    S.plan.slice(i, i + 4).forEach((id, j) => {
+      const e = ex(id);
+      h += `<div class="card" data-open="${id}"><div><b>${e.n}</b><small>${meta(e)}</small><em>${e.g}</em></div><button class="ico" data-swap="${i + j}" aria-label="Almashtirish">${IC.swap}</button></div>`;
+    });
+  }
+  $("#plan").innerHTML = h;
+}
+function renderExplore() {
+  const q = $("#q").value.trim().toLowerCase();
+  let h = "";
+  GROUPS.slice(1).forEach(g => {
+    const list = EXERCISES.filter(e => e.g === g && (!q || e.n.toLowerCase().includes(q) || g.toLowerCase().includes(q)));
+    if (!list.length) return;
+    h += `<div class="circ">${g}</div>` + list.map(e => `<div class="card" data-open="${e.id}"><div><b>${e.n}</b><small>${EQUIP[e.eq]}</small></div></div>`).join("");
+  });
+  $("#list").innerHTML = h || '<p class="empty">Hech narsa topilmadi. Boshqa so\'z bilan qidiring.</p>';
+}
+function renderProgress() {
+  const total = S.sessions.reduce((a, s) => a + s.count, 0), mins = Math.round(S.sessions.reduce((a, s) => a + s.secs, 0) / 60);
+  const recent = Object.entries(S.hist).sort((a, b) => b[1].last - a[1].last).slice(0, 8);
+  $("#stats").innerHTML = `<div class="grid">
+    <div class="stat"><small>Uzluksiz seriya</small><b>Streak: ${streak()} kun</b></div>
+    <div class="stat"><small>Jami mashqlar</small><b>${total}</b></div>
+    <div class="stat"><small>Daqiqalar</small><b>${mins}</b></div></div>
+    <div class="lbl" style="margin-top:16px">Oxirgi bajarilgan mashqlar</div>` +
+    (recent.length ? recent.map(([id, h]) => `<div class="card" data-open="${id}"><div><b>${ex(id).n}</b><small>${fd(h.last)} • ${h.count} marta</small></div></div>`).join("") : '<p class="empty">Hali mashq bajarilmagan. "Reja" bo\'limidan boshlang.</p>');
+}
+function renderSettings() {
+  $("#set").innerHTML = `<div class="set"><div><b>Faqat tana vazni</b><small>Doim yoqilgan</small></div><button class="tg on" disabled aria-checked="true" role="switch" aria-label="Faqat tana vazni"></button></div>` +
+    [["db", "Gantel"], ["bar", "Turnik"]].map(([k, n]) => `<div class="set"><b>${n}</b><button class="tg ${S[k] ? "on" : ""}" role="switch" aria-checked="${S[k]}" aria-label="${n}" data-k="${k}"></button></div>`).join("") +
+    `<div class="lbl" style="margin-top:20px">Murabbiy ohangi</div><div class="seg" id="tone">
+    <button data-v="soft" class="${S.tone === "soft" ? "on" : ""}">Yumshoq (Qo'llab-quvvatlovchi)</button>
+    <button data-v="hard" class="${S.tone === "hard" ? "on" : ""}">Qattiqqo'l (Talabchan)</button></div>`;
+}
+function renderAll() { renderWeek(); renderLevels(); renderPlan(); renderExplore(); renderProgress(); renderSettings(); }
+
+function show(t) {
+  $$(".screen").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  renderAll();
+}
+
+/* ---------- Mashq kartochkasi ---------- */
+function openModal(id, tab = 0) {
+  const e = ex(id), m = $("#modal");
+  m.hidden = false; m.dataset.id = id;
+  m.innerHTML = `<div class="mh"><b>${e.n}</b><button class="ico" id="mx" aria-label="Yopish">${IC.x}</button></div>
+    <div class="tabs2">${["Animatsiya", "Texnika", "Tarix"].map((t, i) => `<button data-tab="${i}" class="${i === tab ? "on" : ""}">${t}</button>`).join("")}</div><div id="mp"></div>`;
+  panel(e, tab);
+}
+function panel(e, tab) {
+  stopAnims();
+  const p = $("#mp");
+  if (tab === 0) {
+    p.innerHTML = `<div class="anim" id="ma"></div><div class="mus"><i></i>Faol mushak: ${e.g}</div><small>${EQUIP[e.eq]}</small>`;
+    mount($("#ma"), e);
+  } else if (tab === 1) {
+    p.innerHTML = `<ol class="how">${["Boshlang'ich holat", "Harakat va nafas olish", "Keng tarqalgan xato"].map((h, i) => `<li><b>${h}</b><span>${e.how[i]}</span></li>`).join("")}</ol>`;
+  } else {
+    const h = S.hist[e.id];
+    p.innerHTML = h ? `<div class="stat"><small>Oxirgi marta</small><b>${fd(h.last)}</b></div><div class="stat"><small>Jami bajarilgan</small><b>${h.count} marta</b></div>` : '<p class="empty">Bu mashq hali bajarilmagan.</p>';
+  }
+}
+function closeModal() { stopAnims(); $("#modal").hidden = true; }
+
+/* ---------- Ovoz (Web Audio API) ---------- */
+let AC;
+function audio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {} }
+function beep(f = 880, d = 0.12) {
+  if (!AC) return;
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+  o.type = "sine"; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+}
+
+/* ---------- Jonli mashq ---------- */
+let W = null;
+const ring = () => `<div class="ring"><svg viewBox="0 0 100 100" width="120" height="120"><circle cx="50" cy="50" r="44" fill="none" stroke="#26262E" stroke-width="6"/><circle id="wr" cx="50" cy="50" r="44" fill="none" stroke="#FF5722" stroke-width="6" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div id="wt"></div></div>`;
+const wHead = s => `<div class="wh"><button class="ico" id="wx" aria-label="Chiqish">${IC.x}</button><div><b>${s.c}-Aylana • ${s.j}/${s.n} mashq</b><br><small>${s.p}-marta (2 tadan)</small></div></div>`;
+
+function startWorkout() {
+  ensurePlan(); audio();
+  const steps = [];
+  for (let i = 0; i < S.plan.length; i += 4) {
+    const ch = S.plan.slice(i, i + 4);
+    for (let p = 1; p <= 2; p++) ch.forEach((id, j) => steps.push({ c: i / 4 + 1, p, j: j + 1, n: ch.length, id }));
+  }
+  const t = LEVELS[S.level].t;
+  W = { steps, i: 0, phase: "work", left: t, total: t, elapsed: 0, done: 0 };
+  $("#work").hidden = false;
+  renderWork();
+  W.iv = setInterval(tick, 1000);
+}
+function renderWork() {
+  stopAnims();
+  const el = $("#work"), s = W.steps[W.i];
+  if (W.phase === "rest") {
+    const nx = W.steps[W.i + 1], e = ex(nx.id);
+    el.innerHTML = `${wHead(nx)}<h2>Dam olish</h2>${ring()}<p class="coach">${pick(TONE[S.tone].rest)}</p>
+      <div class="lbl">Keyingi: ${e.n}</div><div class="anim" id="wa"></div>
+      <div class="row"><button class="btn ghost" id="w15">+15s</button><button class="btn" id="wsk">O'tkazib yuborish</button></div>`;
+    mount($("#wa"), e);
+  } else {
+    const e = ex(s.id), r = reps(e);
+    el.innerHTML = `${wHead(s)}<h2>${e.n}</h2><div class="anim" id="wa"></div>
+      <div class="mus"><i></i>Faol mushak: ${e.g}</div>${ring()}
+      <div class="reps">${r ? r + " takror" : "Vaqt bo'yicha ushlab turing"}</div>
+      <p class="coach" id="wc">${pick(TONE[S.tone].go)}</p>
+      <div class="row"><button class="btn ghost" id="wn">Tayyor</button></div>`;
+    mount($("#wa"), e);
+  }
+  paint();
+}
+function paint() {
+  const t = $("#wt"), r = $("#wr");
+  if (t) t.textContent = W.left;
+  if (r) r.setAttribute("stroke-dashoffset", (276.5 * (1 - W.left / W.total)).toFixed(1));
+}
+function tick() {
+  if (!W) return;
+  W.left--; W.elapsed++;
+  if (W.left > 0 && W.left <= 3) beep(880, 0.12);
+  if (W.left <= 0) { beep(1175, 0.3); W.phase === "work" ? endWork() : endRest(); return; }
+  if (W.phase === "work" && W.left === Math.floor(W.total / 2)) { const c = $("#wc"); if (c) c.textContent = pick(TONE[S.tone].mid); }
+  paint();
+}
+function record(id) {
+  const h = S.hist[id] || { count: 0 };
+  S.hist[id] = { last: Date.now(), count: h.count + 1 };
+  W.done++;
+  save();
+}
+function endWork() {
+  record(W.steps[W.i].id);
+  if (W.i >= W.steps.length - 1) return finish();
+  W.phase = "rest"; W.left = W.total = 30;
+  renderWork();
+}
+function endRest() {
+  W.i++; W.phase = "work"; W.left = W.total = LEVELS[S.level].t;
+  renderWork();
+}
+function saveSession() {
+  if (!W.done) return;
+  S.sessions.push({ ts: Date.now(), secs: W.elapsed, count: W.done });
+  const d = ymd(new Date());
+  if (!S.days.includes(d)) S.days.push(d);
+  save();
+}
+function finish() {
+  clearInterval(W.iv); stopAnims(); saveSession();
+  $("#work").innerHTML = `<div class="fin">${IC.big}<h2>Mashq yakunlandi</h2>
+    <div class="grid" style="margin-top:16px"><div class="stat"><small>Jami vaqt</small><b>${mmss(W.elapsed)}</b></div><div class="stat"><small>Bajarilgan mashqlar</small><b>${W.done}</b></div></div></div>
+    <button class="btn" id="wclose">Yopish</button>`;
+  W.fin = true;
+  renderAll();
+}
+function closeWork() { if (W) clearInterval(W.iv); W = null; stopAnims(); $("#work").hidden = true; renderAll(); }
+
+/* ---------- Hodisalar ---------- */
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.t); });
+$("#levels").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b) return; S.level = +b.dataset.l; save(); renderLevels(); renderPlan(); });
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return; S.group = b.dataset.g; save(); renderLevels(); renderPlan(); });
+$("#plan").addEventListener("click", e => {
+  const sw = e.target.closest("[data-swap]");
+  if (sw) {
+    e.stopPropagation();
+    const i = +sw.dataset.swap, cur = ex(S.plan[i]);
+    const alt = EXERCISES.find(x => x.g === cur.g && avail(x) && !S.plan.includes(x.id));
+    if (!alt) return toast("Bu mushak guruhi uchun muqobil mashq yo'q");
+    S.plan[i] = alt.id; save(); renderPlan();
+    return toast(cur.n + " → " + alt.n);
+  }
+  const c = e.target.closest("[data-open]");
+  if (c) openModal(c.dataset.open);
+});
+["#list", "#stats"].forEach(s => $(s).addEventListener("click", e => { const c = e.target.closest("[data-open]"); if (c) openModal(c.dataset.open); }));
+$("#q").addEventListener("input", renderExplore);
+$("#start").addEventListener("click", startWorkout);
+$("#set").addEventListener("click", e => {
+  const t = e.target.closest("[data-k]"), v = e.target.closest("[data-v]");
+  if (t) { S[t.dataset.k] = !S[t.dataset.k]; save(); renderSettings(); renderPlan(); toast(S[t.dataset.k] ? "Jihoz yoqildi" : "Jihoz o'chirildi, reja yangilandi"); }
+  if (v) { S.tone = v.dataset.v; save(); renderSettings(); }
+});
+$("#modal").addEventListener("click", e => {
+  if (e.target.closest("#mx")) return closeModal();
+  const t = e.target.closest("[data-tab]");
+  if (!t) return;
+  $$("#modal .tabs2 button").forEach(b => b.classList.toggle("on", b === t));
+  panel(ex($("#modal").dataset.id), +t.dataset.tab);
+});
+$("#work").addEventListener("click", e => {
+  const id = e.target.closest("button")?.id;
+  if (!id || !W) return;
+  if (id === "wclose") return closeWork();
+  if (W.fin) return;
+  if (id === "wx") { if (confirm("Mashqni to'xtatamizmi?")) { saveSession(); closeWork(); } }
+  else if (id === "wn") endWork();
+  else if (id === "w15") { W.left += 15; W.total = Math.max(W.total, W.left); paint(); }
+  else if (id === "wsk") endRest();
+});
+
+const fit = () => { const s = Math.min(1, (innerHeight - 12) / 840, (innerWidth - 12) / 418); document.documentElement.style.setProperty("--s", innerWidth <= 440 ? 1 : s.toFixed(3)); };
+addEventListener("resize", fit); fit();
+const clock = () => { const d = new Date(); $("#clock").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+clock(); setInterval(clock, 30000);
+renderAll();
+})();
+
+</script>
+</body>
+</html>
